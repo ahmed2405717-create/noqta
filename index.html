@@ -157,7 +157,7 @@
   }
 
   /* ---------- sections ---------- */
-  .section{padding:56px 0}
+  .section{padding:56px 0;scroll-margin-top:76px}
   .section-head{max-width:38em;margin-bottom:30px}
   .kicker{font-size:13px;font-weight:600;color:var(--brick);margin-bottom:8px}
   .section h2{font-size:clamp(24px,5.4vw,34px)}
@@ -711,11 +711,19 @@
   }
 
   function refreshLink() {
-    var href = waHref(orderMessage());
-    ["waSend", "waHead", "waHero", "waFoot"].forEach(function (id) {
+    var orderHref = waHref(orderMessage());
+    var helloHref = waHref("السلام عليكم، عايز أطلب باكدج تصميم لمحلي. ممكن تفاصيل أكتر؟");
+    var send = $("waSend");
+    if (send) send.setAttribute("href", orderHref);
+    ["waHead", "waHero", "waFoot"].forEach(function (id) {
       var el = $(id);
-      if (el) el.setAttribute("href", href);
+      if (el) el.setAttribute("href", helloHref);
     });
+  }
+
+  function goTo(id) {
+    var el = $(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // اختيار الباكدج من الكروت
@@ -724,6 +732,7 @@
       setPack(btn.getAttribute("data-pack"));
       document.getElementById("order").scrollIntoView({ behavior: "smooth", block: "start" });
       showStep(2);
+      goTo("order");
     });
   });
 
@@ -750,6 +759,7 @@
     setShopSummary();
     refreshLink();
     showStep(3);
+    goTo("order");
   });
 
   $("back1").addEventListener("click", function () { showStep(1); });
