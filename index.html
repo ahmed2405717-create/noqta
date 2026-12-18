@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو نقطة — لوجو ومنيو وبوستات للمحلات الصغيرة</title>
+<meta name="description" content="باكدجات تصميم جاهزة للمحلات الصغيرة في مصر: لوجو، منيو، وبوستات سوشيال. تسليم في ٣ أيام، وتعديلات لحد ما ترضى.">
+<meta name="theme-color" content="#151210">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#151210;
+    --ink-2:#3E3730;
+    --muted:#6E6459;
+    --sand:#FAF5EC;
+    --paper:#FFFDF9;
+    --line:#E9DFCE;
+    --brick:#A8452A;
+    --brick-dark:#8A3520;
+    --green:#1E3B33;
+    --green-2:#2A5145;
+    --radius:18px;
+    --shadow:0 18px 40px -26px rgba(21,18,16,.45);
+    --wrap:1120px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:700;letter-spacing:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  ul{margin:0;padding:0;list-style:none}
+  button{font-family:inherit;font-size:inherit;cursor:pointer}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+  .num{font-variant-numeric:tabular-nums;unicode-bidi:plaintext}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:40;
+    background:rgba(250,245,236,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+  .brand-mark{
+    width:34px;height:34px;border-radius:11px;background:var(--green);
+    display:grid;place-items:center;color:#F6EBD7;font-weight:700;font-size:17px;flex:none;
+  }
+  .brand small{display:block;font-size:11px;font-weight:400;color:var(--muted);line-height:1}
+  .head-nav{display:none;gap:26px;font-size:15px;color:var(--ink-2)}
+  .head-nav a:hover{color:var(--brick)}
+  .head-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--green);color:#FBF6EE;border-radius:999px;
+    padding:10px 18px;font-size:14px;font-weight:600;border:0;
+  }
+  .head-cta:hover{background:var(--green-2)}
+  @media(min-width:900px){
+    .head-nav{display:flex}
+    .head-in{height:76px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 8px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset-inline-end:-140px;top:-120px;width:420px;height:420px;
+    background:radial-gradient(circle at center,rgba(168,69,42,.13),rgba(168,69,42,0) 68%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;gap:36px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;
+    color:var(--brick);background:#F6E7DC;border:1px solid #EFD6C6;
+    padding:6px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(30px,7.4vw,54px);font-weight:700;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--brick)}
+  .hero-sub{margin-top:18px;font-size:17px;color:var(--ink-2);max-width:34em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 26px;border-radius:999px;border:1px solid transparent;
+    font-weight:600;font-size:16px;transition:transform .15s ease,background .2s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--brick);color:#FFF8F2}
+  .btn-primary:hover{background:var(--brick-dark)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:#D9CCB6}
+  .btn-ghost:hover{background:#F3EADC}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:14px;color:var(--ink-2)}
+  .hero-facts li{display:flex;align-items:center;gap:7px}
+  .tick{
+    width:17px;height:17px;border-radius:50%;background:#E4EFE9;color:var(--green);
+    display:grid;place-items:center;font-size:11px;font-weight:700;flex:none;
+  }
+
+  /* hero board visual */
+  .board{
+    position:relative;height:300px;max-width:420px;margin:0 auto;width:100%;
+  }
+  .board-card{
+    position:absolute;background:var(--paper);border:1px solid var(--line);
+    border-radius:14px;box-shadow:var(--shadow);padding:12px;
+  }
+  .board-a{width:47%;inset-inline-start:0;top:26px;transform:rotate(-4deg);z-index:3}
+  .board-b{width:52%;inset-inline-end:0;top:0;transform:rotate(3deg);z-index:2}
+  .board-c{width:44%;inset-inline-start:10%;bottom:0;transform:rotate(1.5deg);z-index:4}
+  .bc-label{font-size:9.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.3px}
+  .logo-demo{display:flex;align-items:center;gap:8px}
+  .logo-demo .mark{
+    width:34px;height:34px;border-radius:10px;background:var(--green);color:#F6EBD7;
+    display:grid;place-items:center;font-size:16px;font-weight:700;flex:none;
+  }
+  .logo-demo .name{font-weight:700;font-size:12.5px;line-height:1.25}
+  .logo-demo .sub{font-size:9px;color:var(--muted)}
+  .line{height:6px;border-radius:99px;background:#EFE6D6}
+  .line.s{width:60%}
+  .line.m{width:82%}
+  .line.l{width:100%}
+  .menu-demo .row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #EDE3D2;font-size:10px;color:var(--ink-2)}
+  .menu-demo .row:last-child{border:0}
+  .menu-demo .price{color:var(--brick);font-weight:600}
+  .post-demo{background:#F4EFE4;border-radius:8px;height:74px;display:grid;place-items:center;margin-bottom:8px}
+  .post-demo .badge{background:var(--brick);color:#FFF6EF;font-size:10px;font-weight:600;padding:5px 10px;border-radius:7px}
+  .menu-demo .row:nth-child(4){display:none}
+  @media(min-width:900px){
+    .hero{padding:72px 0 24px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}
+    .board{height:400px;max-width:460px}
+    .board-card{padding:16px;border-radius:16px}
+    .board-a{width:220px;top:40px}
+    .board-b{width:240px;top:0}
+    .board-c{width:210px;inset-inline-start:24px;bottom:6px}
+    .bc-label{font-size:10px;margin-bottom:10px}
+    .logo-demo{gap:10px}
+    .logo-demo .mark{width:44px;height:44px;border-radius:12px;font-size:20px}
+    .logo-demo .name{font-size:15px}
+    .logo-demo .sub{font-size:10px}
+    .line{height:7px}
+    .menu-demo .row{font-size:11px;padding:7px 0}
+    .menu-demo .row:nth-child(4){display:flex}
+    .post-demo{height:104px;border-radius:10px;margin-bottom:10px}
+    .post-demo .badge{font-size:11px;padding:6px 12px;border-radius:8px}
+  }
+
+  /* ---------- sections ---------- */
+  .section{padding:56px 0}
+  .section-head{max-width:38em;margin-bottom:30px}
+  .kicker{font-size:13px;font-weight:600;color:var(--brick);margin-bottom:8px}
+  .section h2{font-size:clamp(24px,5.4vw,34px)}
+  .section-sub{margin-top:10px;color:var(--ink-2);font-size:16px}
+
+  /* ---------- packages ---------- */
+  .packs{display:grid;gap:18px}
+  .pack{
+    position:relative;background:var(--paper);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px 22px;display:flex;flex-direction:column;
+  }
+  .pack-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .pack h3{font-size:20px}
+  .pack .tag{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .price{display:flex;align-items:baseline;gap:6px;margin:16px 0 4px}
+  .price b{font-size:32px;font-weight:700;line-height:1}
+  .price span{font-size:13px;color:var(--muted)}
+  .pack ul{margin:18px 0 22px;display:grid;gap:9px;font-size:14.5px;color:var(--ink-2)}
+  .pack li{display:flex;gap:9px;align-items:flex-start}
+  .pack li .tick{margin-top:4px}
+  .pack .delivery{margin-top:auto;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-bottom:14px}
+  .pack .btn{width:100%;padding:12px 18px;font-size:15px}
+  .pack.featured{background:var(--green);color:#F7F1E6;border-color:var(--green)}
+  .pack.featured .tag,.pack.featured .delivery,.pack.featured .price span{color:#C9D6CE}
+  .pack.featured ul{color:#E7EDE8}
+  .pack.featured .delivery{border-top-color:rgba(255,255,255,.16)}
+  .pack.featured .tick{background:rgba(255,255,255,.14);color:#F7F1E6}
+  .pack.featured .btn-primary{background:#F7F1E6;color:var(--green)}
+  .pack.featured .btn-primary:hover{background:#fff}
+  .badge-top{
+    position:absolute;top:-12px;inset-inline-start:22px;background:var(--brick);color:#FFF6EF;
+    font-size:12px;font-weight:600;padding:5px 14px;border-radius:999px;
+  }
+  @media(min-width:880px){
+    .packs{grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+    .pack.featured{transform:translateY(-10px)}
+  }
+
+  /* ---------- how ---------- */
+  .how{background:#F3EADC;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;gap:18px}
+  .step{display:flex;gap:14px;align-items:flex-start}
+  .step-n{
+    width:38px;height:38px;border-radius:12px;background:var(--paper);border:1px solid var(--line);
+    display:grid;place-items:center;font-weight:700;color:var(--brick);flex:none;
+  }
+  .step h4{font-size:16px;margin-bottom:2px}
+  .step p{font-size:14.5px;color:var(--ink-2)}
+  @media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr);gap:22px}}
+
+  /* ---------- order ---------- */
+  .order-grid{display:grid;gap:22px}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .stepper{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+  .stepper span{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .stepper span::after{content:"←";color:#CDBFA8;margin:0 4px}
+  .stepper span:last-child::after{content:""}
+  .stepper span.on{color:var(--brick);font-weight:600}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+  .field .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .field input,.field textarea,.field select{
+    width:100%;padding:12px 14px;border:1px solid #DCCFB8;border-radius:12px;
+    background:#FFFCF7;font-family:inherit;font-size:15px;color:var(--ink);
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid rgba(168,69,42,.35);border-color:var(--brick)}
+  .field textarea{min-height:88px;resize:vertical}
+  .err{color:#B3261E;font-size:12.5px;margin-top:5px;display:none}
+  .field.bad input,.field.bad textarea{border-color:#B3261E;background:#FFF7F6}
+  .field.bad .err{display:block}
+  .pick{display:grid;gap:10px}
+  .pick label{
+    display:flex;gap:12px;align-items:center;border:1px solid #DCCFB8;border-radius:12px;
+    padding:12px 14px;cursor:pointer;background:#FFFCF7;
+  }
+  .pick input{accent-color:var(--brick);width:18px;height:18px;flex:none}
+  .pick .p-name{display:block;font-weight:600;font-size:15px}
+  .pick .p-meta{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+  .pick .p-price{margin-inline-start:auto;font-weight:700;color:var(--brick);white-space:nowrap}
+  .pick label:has(input:checked){border-color:var(--brick);background:#FCF1E9}
+  .order-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .order-actions .btn{padding:12px 22px;font-size:15px}
+  .summary h3{font-size:17px;margin-bottom:14px}
+  .sum-row{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .sum-row:last-of-type{border:0}
+  .sum-row b{font-weight:600}
+  .sum-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+  .sum-total b{font-size:24px}
+  .note{font-size:13px;color:var(--muted);margin-top:14px;background:#F7F1E5;border-radius:12px;padding:12px 14px}
+
+  /* payment */
+  .pay-box{border:2px solid var(--green);border-radius:var(--radius);padding:20px;background:#F6FAF7}
+  .pay-box h3{font-size:18px;margin-bottom:4px}
+  .pay-box .lead{font-size:14px;color:var(--ink-2);margin-bottom:16px}
+  .pay-row{display:flex;align-items:center;gap:12px;justify-content:space-between;background:#fff;border:1px solid #D6E3DA;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .pay-row .k{font-size:12.5px;color:var(--muted)}
+  .pay-row .v{font-size:17px;font-weight:700;direction:ltr;text-align:right;unicode-bidi:plaintext;letter-spacing:.4px}
+  .copy{border:1px solid #CBD9CF;background:#F2F7F3;border-radius:9px;padding:7px 12px;font-size:12.5px;color:var(--green);font-weight:600;flex:none}
+  .copy.done{background:var(--green);color:#fff;border-color:var(--green)}
+  .pay-amount{display:flex;justify-content:space-between;align-items:baseline;background:var(--green);color:#F7F1E6;border-radius:12px;padding:14px 16px;margin-bottom:16px}
+  .pay-amount b{font-size:24px}
+  .pay-steps{font-size:14px;color:var(--ink-2);display:grid;gap:8px;margin:16px 0}
+  .pay-steps li{display:flex;gap:9px}
+  .pay-steps .tick{background:#DCEBE1;color:var(--green)}
+  .wa-big{display:flex;width:100%;justify-content:center;padding:15px;background:#1F7A45;color:#fff;border-radius:12px;font-weight:600;font-size:16px;border:0}
+  .wa-big:hover{background:#186238}
+  .pay-fine{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
+  .hidden{display:none !important}
+  @media(min-width:900px){
+    .order-grid{grid-template-columns:1.4fr .8fr;align-items:start}
+    .summary{position:sticky;top:96px}
+  }
+
+  /* ---------- faq ---------- */
+  .faq{display:grid;gap:10px;max-width:760px}
+  details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+  details[open]{background:#FFFCF6}
+  summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:20px;color:var(--brick);font-weight:400;line-height:1}
+  details[open] summary::after{content:"−"}
+  details p{padding:0 0 16px;font-size:14.5px;color:var(--ink-2)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#EFE7D8;margin-top:20px}
+  .foot-in{padding:38px 0 26px;display:grid;gap:22px}
+  .foot-in .brand-mark{background:#F6EBD7;color:var(--ink)}
+  .foot-in .brand small{color:#A79C8C}
+  .foot-links{display:flex;flex-wrap:wrap;gap:14px 26px;font-size:14px;color:#C9BFB0}
+  .foot-links a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding:14px 0 26px;font-size:12.5px;color:#9C9182;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+  @media(min-width:760px){.foot-in{grid-template-columns:1.2fr 1fr;align-items:start}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="استوديو نقطة">
+      <span class="brand-mark" aria-hidden="true">ن</span>
+      <span>استوديو نقطة<small>تصميم للمحلات الصغيرة</small></span>
+    </a>
+    <nav class="head-nav" aria-label="روابط الصفحة">
+      <a href="#packages">الباكدجات</a>
+      <a href="#how">إزاي بنشتغل</a>
+      <a href="#order">اطلب</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <a class="head-cta" id="waHead" href="#order">اطلب دلوقتي</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">تصميم للمحلات الصغيرة في مصر</p>
+      <h1>محلك يستاهل <em>شكل يوقّف الناس</em></h1>
+      <p class="hero-sub">لوجو، منيو، وبوستات — باكدج واحد جاهز. تسليم في ٣ أيام، وتعديلات لحد ما ترضى، ومن غير أي تعقيد.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#packages">شوف الباكدجات</a>
+        <a class="btn btn-ghost" id="waHero" href="#order">اطلب على واتساب</a>
+      </div>
+      <ul class="hero-facts">
+        <li><span class="tick" aria-hidden="true">✓</span> تسليم في ٣ أيام عمل</li>
+        <li><span class="tick" aria-hidden="true">✓</span> تعديلات لحد ما ترضى</li>
+        <li><span class="tick" aria-hidden="true">✓</span> ملفات جاهزة للطباعة</li>
+      </ul>
+    </div>
+
+    <div class="board" aria-hidden="true">
+      <div class="board-card board-a">
+        <div class="bc-label">اللوجو</div>
+        <div class="logo-demo">
+          <div class="mark">ن</div>
+          <div>
+            <div class="name">محل الحلواني</div>
+            <div class="sub">حلويات شرقية</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:grid;gap:6px">
+          <div class="line l"></div>
+          <div class="line s"></div>
+        </div>
+      </div>
+
+      <div class="board-card board-b">
+        <div class="bc-label">المنيو</div>
+        <div class="menu-demo">
+          <div class="row"><span>كنافة بالقشطة</span><span class="price">45</span></div>
+          <div class="row"><span>بسبوسة</span><span class="price">30</span></div>
+          <div class="row"><span>أم علي</span><span class="price">40</span></div>
+          <div class="row"><span>بقلاوة</span><span class="price">60</span></div>
+        </div>
+      </div>
+
+      <div class="board-card board-c">
+        <div class="bc-label">بوست سوشيال</div>
+        <div class="post-demo"><span class="badge">عرض الافتتاح</span></div>
+        <div class="line m"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="packages">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">الباكدجات</p>
+      <h2>تلات باكدجات. اختار اللي على قد محلك.</h2>
+      <p class="section-sub">كل باكدج بيتسلم كملفات جاهزة للاستخدام، والسعر ثابت من الأول. مفيش رسوم مخفية ولا مفاجآت في الآخر.</p>
+    </div>
+
+    <div class="packs">
+      <article class="pack">
+        <div class="pack-top">
+          <div>
+            <h3>باكدج البداية</h3>
+            <p class="tag">للمحل اللي لسه بيفتح</p>
+          </div>
+        </div>
+        <div class="price"><b class="num">450</b><span>جنيه — مرة واحدة</span></div>
+        <ul>
+          <li><span class="tick" aria-hidden="true">✓</span> لوجو بـ ٣ مقترحات، تختار واحد</li>
+          <li><span class="tick" aria-hidden="true">✓</span> منيو صفحة واحدة لحد ١٠ أصناف</li>
+          <li><span class="tick" aria-hidden="true">✓</span> ملفات PNG و PDF جاهزة للطباعة</li>
+          <li><span class="tick" aria-hidden="true">✓</span> تعديلين مجاناً</li>
+        </ul>
+        <p class="delivery">التسليم في ٣ أيام عمل</p>
+        <button class="btn btn-primary" type="button" data-pack="basic">اطلب الباكدج</button>
+      </article>
+
+      <article class="pack featured">
+        <span class="badge-top">الأكثر طلباً</span>
+        <div class="pack-top">
+          <div>
+            <h3>باكدج المحل</h3>
+            <p class="tag">الأحسن لو عندك محل شغال</p>
+          </div>
+        </div>
+        <div class="price"><b class="num">850</b><span>جنيه — مرة واحدة</span></div>
+        <ul>
+          <li><span class="tick" aria-hidden="true">✓</span> لوجو كامل + نسخة للطباعة</li>
+          <li><span class="tick" aria-hidden="true">✓</span> منيو لحد ٣ صفحات</li>
+          <li><span class="tick" aria-hidden="true">✓</span> ٦ بوستات سوشيال جاهزة</li>
+          <li><span class="tick" aria-hidden="true">✓</span> نسخة للسوشيال + نسخة للطباعة</li>
+          <li><span class="tick" aria-hidden="true">✓</span> ٣ تعديلات مجاناً</li>
+        </ul>
+        <p class="delivery">التسليم في ٤ أيام عمل</p>
+        <button class="btn btn-primary" type="button" data-pack="shop">اطلب الباكدج</button>
+      </article>
+
+      <article class="pack">
+        <div class="pack-top">
+          <div>
+            <h3>باكدج الافتتاح</h3>
+            <p class="tag">للمحل اللي بيفتح فرع جديد</p>
+          </div>
+        </div>
+        <div class="price"><b class="num">1500</b><span>جنيه — مرة واحدة</span></div>
+        <ul>
+          <li><span class="tick" aria-hidden="true">✓</span> لوجو + منيو كامل</li>
+          <li><span class="tick" aria-hidden="true">✓</span> ١٢ بوست سوشيال</li>
+          <li><span class="tick" aria-hidden="true">✓</span> كارت فيزيت + غلاف أو استيكر</li>
+          <li><span class="tick" aria-hidden="true">✓</span> الملفات المفتوحة، تعدل عليها بنفسك</li>
+          <li><span class="tick" aria-hidden="true">✓</span> ٤ تعديلات مجاناً</li>
+        </ul>
+        <p class="delivery">التسليم في ٦ أيام عمل</p>
+        <button class="btn btn-primary" type="button" data-pack="launch">اطلب الباكدج</button>
+      </article>
+    </div>
+
+    <p class="note">الأسعار بالجنيه المصري. الدفع بتحويل على InstaPay أو فودافون كاش، وبنأكد استلام التحويل قبل ما نبدأ الشغل.</p>
+  </div>
+</section>
+
+<section class="section how" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">إزاي بنشتغل</p>
+      <h2>من أول رسالة لحد ما الملفات تبقى في إيدك</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="step-n num">1</span><div><h4>اختار الباكدج</h4><p>تلات باكدجات بس، وكل واحد مكتوب فيه اللي هتاخده بالظبط.</p></div></div>
+      <div class="step"><span class="step-n num">2</span><div><h4>ابعت بيانات محلك</h4><p>اسم المحل، بتبيع إيه، ورقمك. دقيقتين على الفورم.</p></div></div>
+      <div class="step"><span class="step-n num">3</span><div><h4>حوّل المبلغ</h4><p>تحويل على InstaPay أو فودافون كاش، وتبعت صورة التحويل على واتساب.</p></div></div>
+      <div class="step"><span class="step-n num">4</span><div><h4>استلم شغلك</h4><p>بنبدأ في نفس اليوم، وبتستلم الملفات في الموعد المكتوب مع التعديلات.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="order">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">الطلب</p>
+      <h2>اطلب في تلات خطوات</h2>
+      <p class="section-sub">اختار الباكدج، اكتب بيانات محلك، وحوّل المبلغ. بنأكد التحويل وبنبدأ في نفس اليوم.</p>
+    </div>
+
+    <div class="order-grid">
+      <div class="panel">
+        <div class="stepper" aria-hidden="true">
+          <span class="on" data-dot="1">١ اختار الباكدج</span>
+          <span data-dot="2">٢ بياناتك</span>
+          <span data-dot="3">٣ الدفع</span>
+        </div>
+
+        <div id="step1">
+          <div class="pick" role="radiogroup" aria-label="اختار الباكدج">
+            <label>
+              <input type="radio" name="pack" value="basic">
+              <span><span class="p-name">باكدج البداية</span><span class="p-meta">لوجو + منيو · ٣ أيام</span></span>
+              <span class="p-price num">450 ج.م</span>
+            </label>
+            <label>
+              <input type="radio" name="pack" value="shop">
+              <span><span class="p-name">باكدج المحل</span><span class="p-meta">لوجو + منيو + ٦ بوستات · ٤ أيام</span></span>
+              <span class="p-price num">850 ج.م</span>
+            </label>
+            <label>
+              <input type="radio" name="pack" value="launch">
+              <span><span class="p-name">باكدج الافتتاح</span><span class="p-meta">كل حاجة + الملفات المفتوحة · ٦ أيام</span></span>
+              <span class="p-price num">1500 ج.م</span>
+            </label>
+          </div>
+          <div class="order-actions">
+            <button class="btn btn-primary" type="button" id="toStep2">التالي: بيانات محلك</button>
+          </div>
+        </div>
+
+        <div id="step2" class="hidden">
+          <form id="orderForm" novalidate>
+            <div class="field" id="f-shop">
+              <label for="shop">اسم المحل</label>
+              <input id="shop" name="shop" type="text" autocomplete="organization" placeholder="مثال: حلواني الشام">
+              <p class="err">اكتب اسم المحل عشان نعرف ننده عليك.</p>
+            </div>
+            <div class="field" id="f-sells">
+              <label for="sells">بتبيع إيه؟</label>
+              <input id="sells" name="sells" type="text" placeholder="مثال: حلويات شرقية وعصائر">
+              <p class="err">اكتب لنا بتبيع إيه في سطر واحد.</p>
+            </div>
+            <div class="field" id="f-phone">
+              <label for="phone">رقم الموبايل (واتساب)</label>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr">
+              <p class="err">اكتب رقم مصري صح، ١١ رقم يبدأ بـ 010 أو 011 أو 012 أو 015.</p>
+            </div>
+            <div class="field" id="f-notes">
+              <label for="notes">ملاحظات (اختياري)</label>
+              <textarea id="notes" name="notes" placeholder="لون بتحبه، اسم تاني للمحل، حاجة عايزها في اللوجو..."></textarea>
+            </div>
+          </form>
+          <div class="order-actions">
+            <button class="btn btn-primary" type="button" id="toStep3">التالي: الدفع</button>
+            <button class="btn btn-ghost" type="button" id="back1">رجوع</button>
+          </div>
+        </div>
+
+        <div id="step3" class="hidden">
+          <div class="pay-box">
+            <h3>حوّل المبلغ وابعت صورة التحويل</h3>
+            <p class="lead">الدفع تحويل مباشر على InstaPay أو فودافون كاش. مفيش دفع بالكارت ومفيش خصم أوتوماتيك من حسابك.</p>
+            <div class="pay-amount"><span>المبلغ المطلوب</span><b class="num" id="payAmount">450</b></div>
+            <div class="pay-row">
+              <div><div class="k">InstaPay</div><div class="v" id="instapayVal">—</div></div>
+              <button class="copy" type="button" data-copy="instapay">نسخ</button>
+            </div>
+            <div class="pay-row">
+              <div><div class="k">فودافون كاش</div><div class="v" id="vodafoneVal">—</div></div>
+              <button class="copy" type="button" data-copy="vodafone">نسخ</button>
+            </div>
+            <ol class="pay-steps">
+              <li><span class="tick" aria-hidden="true">1</span> حوّل المبلغ من تطبيق InstaPay أو من فودافون كاش.</li>
+              <li><span class="tick" aria-hidden="true">2</span> خد صورة التحويل من التطبيق.</li>
+              <li><span class="tick" aria-hidden="true">3</span> ابعت الصورة والطلب على واتساب من الزر اللي تحت.</li>
+            </ol>
+            <a class="wa-big" id="waSend" href="#" rel="noopener">ابعت الطلب وصورة التحويل على واتساب</a>
+            <p class="pay-fine">بنأكد استلام التحويل بنفسنا قبل بداية الشغل، وبنرد عليك على نفس الرقم.</p>
+          </div>
+          <div class="order-actions">
+            <button class="btn btn-ghost" type="button" id="back2">رجوع للبيانات</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel summary">
+        <h3>ملخص الطلب</h3>
+        <div class="sum-row"><span>الباكدج</span><b id="sumPack">لسه مختارش</b></div>
+        <div class="sum-row"><span>وقت التسليم</span><b id="sumDays">—</b></div>
+        <div class="sum-row"><span>المحل</span><b id="sumShop">—</b></div>
+        <div class="sum-total"><span>الإجمالي</span><b class="num" id="sumTotal">0 ج.م</b></div>
+        <p class="note">السعر ثابت ومش بيتغير بعد الطلب. الدفع مرة واحدة، ومفيش أي اشتراك شهري.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="background:#F3EADC;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">أسئلة</p>
+      <h2>الحاجات اللي بتتسأل قبل الطلب</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>التسليم بياخد قد إيه بالظبط؟</summary>
+        <p>٣ أيام عمل لباكدج البداية، ٤ أيام لباكدج المحل، و٦ أيام لباكدج الافتتاح. المدة بتبدأ من يوم تأكيد التحويل، مش من يوم الطلب.</p>
+      </details>
+      <details>
+        <summary>الدفع إزاي؟ فيه دفع بالكارت؟</summary>
+        <p>لأ، مفيش دفع بالكارت ومفيش خصم أوتوماتيك. بتحوّل المبلغ بنفسك على InstaPay أو فودافون كاش، وبتبعت صورة التحويل على واتساب، وإحنا بنأكد الاستلام.</p>
+      </details>
+      <details>
+        <summary>لو مش عاجبني التصميم؟</summary>
+        <p>كل باكدج فيه تعديلات مجانية (٢ أو ٣ أو ٤ حسب الباكدج). بنعدّل لحد ما توصل للشكل اللي يعجبك في حدود التعديلات، ولو محتاج زيادة بنقولك السعر قبل ما نعملها.</p>
+      </details>
+      <details>
+        <summary>الملفات بتيجي بأي صيغة؟</summary>
+        <p>PNG و PDF جاهزين للطباعة، ونسخة للسوشيال. في باكدج الافتتاح بتاخد الملفات المفتوحة كمان عشان تعدّل عليها بنفسك بعدين.</p>
+      </details>
+      <details>
+        <summary>بتشتغلوا لمحلات فين؟</summary>
+        <p>بنشتغل أونلاين مع أي محل في مصر. كل حاجة بتتم على واتساب، ومش محتاج تيجي لحد.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div class="brand" style="margin-bottom:10px">
+        <span class="brand-mark" aria-hidden="true">ن</span>
+        <span>استوديو نقطة<small>تصميم للمحلات الصغيرة</small></span>
+      </div>
+      <p style="font-size:14px;color:#C9BFB0;max-width:30em">لوجو، منيو، وبوستات لمحلات مصر. شغل واضح، سعر ثابت، وتسليم في موعده.</p>
+    </div>
+    <div>
+      <p style="font-size:13px;color:#A79C8C;margin-bottom:8px">كلمنا</p>
+      <div class="foot-links">
+        <a id="waFoot" href="#order">واتساب: <span class="num">01010205071</span></a>
+        <a href="#packages">الباكدجات</a>
+        <a href="#faq">أسئلة</a>
+      </div>
+      <p style="font-size:13px;color:#A79C8C;margin-top:10px">من السبت للخميس، من ١٠ الصبح لـ ١٠ بالليل.</p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>استوديو نقطة — كل الحقوق محفوظة ٢٠٢٦</span>
+    <span>الدفع بتحويل InstaPay أو فودافون كاش، والتأكيد يدوي.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ====== إعدادات الدفع والواتساب (تتعدل من هنا) ======
+  var CONFIG = {
+    whatsapp: "201010205071",          // رقم الواتساب بصيغة دولية بدون +
+    instapay: "",                       // عنوان InstaPay
+    vodafone: ""                        // رقم فودافون كاش
+  };
+
+  var PACKS = {
+    basic:  { name: "باكدج البداية",  price: 450,  days: "٣ أيام عمل" },
+    shop:   { name: "باكدج المحل",    price: 850,  days: "٤ أيام عمل" },
+    launch: { name: "باكدج الافتتاح", price: 1500, days: "٦ أيام عمل" }
+  };
+
+  var state = { pack: null };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var steps = ["step1", "step2", "step3"];
+
+  function showStep(n) {
+    steps.forEach(function (id, i) {
+      $(id).classList.toggle("hidden", i !== n - 1);
+    });
+    document.querySelectorAll("[data-dot]").forEach(function (el) {
+      el.classList.toggle("on", Number(el.getAttribute("data-dot")) === n);
+    });
+  }
+
+  function money(v) { return v.toLocaleString("en-US") + " ج.م"; }
+
+  function setPack(key) {
+    if (!PACKS[key]) return;
+    state.pack = key;
+    var input = document.querySelector('input[name="pack"][value="' + key + '"]');
+    if (input) input.checked = true;
+    var p = PACKS[key];
+    $("sumPack").textContent = p.name;
+    $("sumDays").textContent = p.days;
+    $("sumTotal").textContent = money(p.price);
+    $("payAmount").textContent = money(p.price);
+    refreshLink();
+  }
+
+  function setShopSummary() {
+    var shop = ($("shop").value || "").trim();
+    $("sumShop").textContent = shop ? shop : "—";
+  }
+
+  function bad(fieldId, isBad) {
+    var el = $(fieldId);
+    if (el) el.classList.toggle("bad", !!isBad);
+  }
+
+  function validPhone(v) {
+    return /^01[0125][0-9]{8}$/.test(v.replace(/[\s-]/g, ""));
+  }
+
+  function validate() {
+    var ok = true;
+    var shop = ($("shop").value || "").trim();
+    var sells = ($("sells").value || "").trim();
+    var phone = ($("phone").value || "").trim();
+
+    bad("f-shop", shop.length < 2);
+    if (shop.length < 2) ok = false;
+    bad("f-sells", sells.length < 2);
+    if (sells.length < 2) ok = false;
+    bad("f-phone", !validPhone(phone));
+    if (!validPhone(phone)) ok = false;
+
+    return ok;
+  }
+
+  function orderMessage() {
+    var p = PACKS[state.pack] || { name: "—", price: 0, days: "—" };
+    var lines = [
+      "طلب جديد من موقع استوديو نقطة",
+      "الباكدج: " + p.name + " — " + p.price + " جنيه",
+      "المحل: " + (($("shop").value || "").trim() || "—"),
+      "بيبيع: " + (($("sells").value || "").trim() || "—"),
+      "الموبايل: " + (($("phone").value || "").trim() || "—")
+    ];
+    var notes = ($("notes").value || "").trim();
+    if (notes) lines.push("ملاحظات: " + notes);
+    lines.push("");
+    lines.push("هبعت صورة التحويل بعد شوية.");
+    return lines.join("\n");
+  }
+
+  function waHref(text) {
+    return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
+  }
+
+  function refreshLink() {
+    var href = waHref(orderMessage());
+    ["waSend", "waHead", "waHero", "waFoot"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.setAttribute("href", href);
+    });
+  }
+
+  // اختيار الباكدج من الكروت
+  document.querySelectorAll("[data-pack]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setPack(btn.getAttribute("data-pack"));
+      document.getElementById("order").scrollIntoView({ behavior: "smooth", block: "start" });
+      showStep(2);
+    });
+  });
+
+  document.querySelectorAll('input[name="pack"]').forEach(function (input) {
+    input.addEventListener("change", function () { setPack(input.value); });
+  });
+
+  $("toStep2").addEventListener("click", function () {
+    if (!state.pack) {
+      document.querySelector('.pick label').style.outline = "2px solid #B3261E";
+      document.querySelector('.pick label').style.outlineOffset = "2px";
+      return;
+    }
+    showStep(2);
+    $("shop").focus();
+  });
+
+  $("toStep3").addEventListener("click", function () {
+    if (!validate()) {
+      var firstBad = document.querySelector(".field.bad input, .field.bad textarea");
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    setShopSummary();
+    refreshLink();
+    showStep(3);
+  });
+
+  $("back1").addEventListener("click", function () { showStep(1); });
+  $("back2").addEventListener("click", function () { showStep(2); });
+
+  ["shop", "sells", "phone", "notes"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      setShopSummary();
+      refreshLink();
+    });
+  });
+
+  $("orderForm").addEventListener("submit", function (e) { e.preventDefault(); });
+
+  // أزرار النسخ
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var val = btn.getAttribute("data-copy") === "instapay" ? CONFIG.instapay : CONFIG.vodafone;
+      if (!val) return;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = "تم النسخ";
+        btn.classList.add("done");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(done, function () { fallbackCopy(val, done); });
+      } else {
+        fallbackCopy(val, done);
+      }
+    });
+  });
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  // عرض بيانات الدفع
+  function renderPay() {
+    var ip = $("instapayVal");
+    var vf = $("vodafoneVal");
+    ip.textContent = CONFIG.instapay || "هيتبعتلك على واتساب";
+    vf.textContent = CONFIG.vodafone || "هيتبعتلك على واتساب";
+    if (!CONFIG.instapay) { var b1 = document.querySelector('.copy[data-copy="instapay"]'); if (b1) b1.classList.add("hidden"); }
+    if (!CONFIG.vodafone) { var b2 = document.querySelector('.copy[data-copy="vodafone"]'); if (b2) b2.classList.add("hidden"); }
+  }
+
+  renderPay();
+  refreshLink();
+  showStep(1);
+})();
+</script>
+</body>
+</html>
